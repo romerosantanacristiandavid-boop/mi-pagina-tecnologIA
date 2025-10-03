@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnologIA - Tecnología que potencia tu vida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+    body { background-color: #000; color: #fff; }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+    }
+    header h1 { font-weight: 700; font-size: 1.8rem; color: #fff; }
+    header h1 span { color: #00f; }
+    nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
+    nav ul li a { color: #fff; text-decoration: none; font-weight: 500; transition: color 0.3s; display: flex; align-items: center; gap: 5px; }
+    nav ul li a:hover { color: #00f; }
+
+    /* Hero */
+    .hero {
+      width: 100%;
+      height: 100vh;
+      background: url('https://images.pexels.com/photos/8059114/pexels-photo-8059114.jpeg') center center/cover no-repeat;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+    .hero::after { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); z-index:1; }
+    .hero-content { position: relative; z-index: 2; }
+    .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+    .hero p { font-size: 1.5rem; margin-bottom: 30px; }
+    .hero button { background-color: #00f; color: #fff; border: none; padding: 15px 30px; font-size: 1rem; border-radius: 30px; cursor: pointer; transition: background 0.3s; }
+    .hero button:hover { background-color: #0066cc; }
+
+    /* Productos */
+    .productos, .productos-temu {
+      max-width: 1200px;
+      margin: 120px auto 60px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+    .producto-card {
+      background: #1a1a1a;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .producto-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    .producto-card img { width: 100%; height: 250px; object-fit: cover; }
+    .vr-card img { object-position: center 40%; }
+    .cam360-card img { object-position: center 40%; }
+    .producto-card h3 { margin: 15px 0 10px 0; font-size: 1.2rem; color: #fff; }
+    .producto-card p { margin-bottom: 15px; font-size: 0.95rem; color: #ccc; }
+    .producto-card button { background-color: #00f; color: #fff; border: none; padding: 10px 25px; margin-bottom: 15px; border-radius: 25px; cursor: pointer; transition: background 0.3s; }
+    .producto-card button:hover { background-color: #0066cc; }
+
+    /* Precios modernos */
+    .producto-card .precio {
+      margin: 10px 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #00f;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 5px;
+      transition: transform 0.3s;
+    }
+    .producto-card .precio span.moneda {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #ccc;
+    }
+    .producto-card:hover .precio { transform: scale(1.05); }
+
+    /* CTA Final */
+    .cta-final {
+      position: relative;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 180px 20px;
+      background: url('https://images.pexels.com/photos/12960426/pexels-photo-12960426.jpeg') center center/cover no-repeat;
+      border-radius: 0px;
+    }
+    .cta-final::after {
+      content: '';
+      position: absolute;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .cta-final h2 { position: relative; z-index:2; font-size:2.5rem; text-align:center; }
+
+    /* Carrito */
+    .carrito-icon svg { width:28px; height:28px; fill:#00f; transition: transform 0.2s; }
+    .carrito-icon:hover svg { transform: scale(1.2); }
+
+    /* Productos tipo TEMU */
+    .productos-temu { grid-template-columns: repeat(3,1fr); gap:25px; margin:40px auto 60px auto; }
+    .productos-temu .producto-card img { height:220px; }
+
+    /* Nueva Sección Ver Más Productos */
+    .cta-ver-mas {
+      position: relative;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 180px 20px;
+      background: url('https://images.pexels.com/photos/371924/pexels-photo-371924.jpeg') center center/cover no-repeat;
+      border-radius: 0px;
+      margin-bottom: 60px;
+    }
+    .cta-ver-mas button {
+      position: relative;
+      z-index: 2;
+      background-color: #00f;
+      color: #fff;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .cta-ver-mas button:hover { background-color: #0066cc; }
+    .cta-ver-mas::after {
+      content: '';
+      position: absolute;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.5);
+      z-index:1;
+    }
+
+    /* Reseñas Carrusel */
+    .reviews {
+      background: #1a1a1a;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .reviews h2 { margin-bottom: 40px; font-size:2rem; }
+    .review-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+    }
+    .review-card {
+      flex: 0 0 280px;
+      background: #2c2c2c;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    .review-card:hover { transform: translateY(-5px); }
+    .review-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .review-content { padding: 15px; }
+    .review-content h3 { margin-bottom: 8px; font-size:1.1rem; }
+    .review-content .stars { color: #FFD700; margin-bottom: 10px; }
+    .review-content p { font-size:0.9rem; color:#ccc; font-style: italic; }
+
+    /* NUEVAS SECCIONES: Suscripción y Políticas */
+    .subscribe {
+      background: #1a1a1a;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .subscribe h2 { font-size: 2rem; margin-bottom: 30px; }
+    .subscribe form { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .subscribe input[type="email"] {
+      padding: 15px 20px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      width: 300px;
+      max-width: 100%;
+    }
+    .subscribe input[type="email"]::placeholder { color: #888; }
+    .subscribe button {
+      padding: 15px 30px;
+      border-radius: 30px;
+      border: none;
+      background-color: #00f;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .subscribe button:hover { background-color: #0066cc; }
+
+    .policies {
+      background: #000;
+      padding: 40px 20px;
+      text-align: center;
+      color: #ccc;
+    }
+    .policies h2 { margin-bottom: 20px; font-size: 1.8rem; }
+    .policies ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+    .policies ul li { font-size: 1rem; cursor: pointer; transition: color 0.3s; }
+    .policies ul li:hover { color: #00f; }
+
+    /* Responsive */
+    @media(max-width:1024px){ .productos-temu { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:768px){
+      header { padding: 10px 20px; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1.2rem; }
+      .producto-card img { height: 200px; }
+      .productos-temu .producto-card img { height: 180px; }
+      .review-card { flex: 0 0 220px; }
+      .review-card img { height:180px; }
+    }
+    @media(max-width:480px){
+      nav ul { flex-direction: column; gap: 15px; }
+      .productos-temu { grid-template-columns: 1fr; }
+      .review-card { flex: 0 0 90%; }
+      .policies ul { flex-direction: column; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Tecnolog<span>IA</span></h1>
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#innovacion">Innovación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li class="carrito-icon">
+        <a href="#carrito" title="Carrito de compras">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.44c-.16.28-.25.61-.25.97 0 1.11.89 2 2 2h12v-2h-12l1.1-2h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49-1.73-1-3.58 6.49h-6.44l-.94-2h-2.56z"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <h1>Tecnología que potencia tu vida</h1>
+    <p>Innovación, IA y productos que marcan tendencia</p>
+    <button onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Explorar productos</button>
+  </div>
+</section>
+
+<!-- Sección Productos -->
+<section class="productos" id="productos">
+  <div class="producto-card">
+    <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Smartwatch">
+    <h3>Smartwatch Inteligente</h3>
+    <p>Controla tu salud, recibe notificaciones y lleva tu vida digital en tu muñeca.</p>
+    <button>Ver más</button>
+  </div>
+  <div class="producto-card vr-card">
+    <img src="https://images.pexels.com/photos/5213149/pexels-photo-5213149.jpeg" alt="Gafas VR">
+    <h3>Gafas de Realidad Virtual</h3>
+    <p>Sumérgete en experiencias digitales impresionantes y juegos inmersivos.</p>
+    <button>Ver más</button>
+  </div>
+  <div class="producto-card cam360-card">
+    <img src="https://images.pexels.com/photos/18868649/pexels-photo-18868649.jpeg" alt="Cámara 360°">
+    <h3>Cámara 360°</h3>
+    <p>Captura todo a tu alrededor con la última tecnología en fotografía inmersiva.</p>
+    <button>Ver más</button>
+  </div>
+  <div class="producto-card">
+    <img src="https://images.unsplash.com/photo-1647940990395-967898eb0d65?q=80&w=1460&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Robot de Limpieza">
+    <h3>Robot de Limpieza Inteligente</h3>
+    <p>Automatiza la limpieza de tu hogar con inteligencia y eficiencia.</p>
+    <button>Ver más</button>
+  </div>
+  <div class="producto-card">
+    <img src="https://images.unsplash.com/photo-1662348316911-d6aef85f8560?q=80&w=820&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+    <h3>Dron Futurista</h3>
+    <p>Explora el futuro desde el aire con precisión y autonomía.</p>
+    <button>Ver más</button>
+  </div>
+  <div class="producto-card">
+    <img src="https://images.pexels.com/photos/16230157/pexels-photo-16230157.jpeg" alt="Luces LED Inteligentes">
+    <h3>Luces LED Inteligentes WiFi</h3>
+    <p>Controla tus luces desde cualquier lugar con tu móvil y crea ambientes únicos.</p>
+    <p class="precio"><span class="moneda">129.900</span></p>
+    <button>Comprar</button>
+  </div>
+</section>
+
+<section class="cta-final" id="innovacion">
+  <h2>Descubre la tecnología del futuro, hoy</h2>
+</section>
+
+<!-- PRODUCTOS TIPO TEMU -->
+<section class="productos-temu" id="productos-temu">
+  <div class="producto-card">
+    <img src="https://images.unsplash.com/photo-1647978802561-5238c89c635d?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Smartwatch Deportivo">
+    <h3>Smartwatch Amazfit GTR 3 Pro</h3>
+    <p>Reloj inteligente con múltiples modos deportivos, monitoreo de salud y resistencia al agua.</p>
+    <p class="precio"><span class="moneda">COP</span> 669.900</p>
+    <button>Comprar&nbsp;</button>
+  </div>
+  <div class="producto-card">
+    <img src="https://images.pexels.com/photos/8728380/pexels-photo-8728380.jpeg" alt="Gafas VR Gaming">
+    <h3>Gafas VR&nbsp;Sony PlayStation VR2</h3>
+    <p>Sumérgete en mundos virtuales con estas gafas de realidad virtual compatibles con tu PlayStation</p>
+    <p class="precio"><span class="moneda">COP</span> 1.849.900</p>
+    <button>Comprar&nbsp;</button>
+  </div>
+  <div class="producto-card">
+    <img src="https://images.unsplash.com/photo-1612638466973-9f6d5af1ce1e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Cámara 360 Profesional">
+    <h3>Camara Insta360 X5&nbsp;</h3>
+    <p>Captura imágenes y videos en 360 grados con esta cámara profesional de alta calidad.</p>
+    <p class="precio"><span class="moneda">COP</span> 2.269.900</p>
+    <button>Comprar&nbsp;</button>
+  </div>
+  <div class="producto-card">
+    <img src="https://images.pexels.com/photos/844874/pexels-photo-844874.jpeg" alt="Robot Aspiradora Mini">
+    <h3>Aspiradora Robot&nbsp; SAMSUNG&nbsp;VR05R</h3>
+    <p>Aspiradora robot compacta y eficiente, ideal para mantener tus espacios limpios sin esfuerzo.</p>
+    <p class="precio"><span class="moneda">COP</span> 509.600</p>
+    <button>Comprar&nbsp;</button>
+  </div>
+  <div class="producto-card">
+    <img src="https://images.pexels.com/photos/20027662/pexels-photo-20027662.jpeg" alt="Dron de Carrera">
+    <h3>Dron DJI Mini 4 Pro</h3>
+    <p>Dron diseñado para carreras FPV, con alta velocidad y maniobrabilidad.</p>
+    <p class="precio"><span class="moneda">COP</span> 1.799.900</p>
+    <button>Comprar&nbsp;</button>
+  </div>
+  <div class="producto-card">
+    <img src="https://images.unsplash.com/photo-1659066019874-7a15628cea60?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Kit de Luces LED RGB">
+    <h3>Luces LED Inteligentes&nbsp; Signify&nbsp;WiZ</h3>
+    <p>Transforma tu espacio con este kit de luces LED INTELIGENTES RGB, con múltiples efectos.</p>
+    <p class="precio"><span class="moneda">COP</span> 278.900</p>
+    <button>Comprar&nbsp;</button>
+  </div>
+</section>
+
+<section class="cta-ver-mas">
+  <button>VER MÁS PRODUCTOS</button>
+</section>
+
+<!-- Sección Reseñas -->
+<section class="reviews">
+  <h2>Reseñas de nuestros clientes</h2>
+  <div class="review-container">
+    <div class="review-card">
+      <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg" alt="Cliente 1">
+      <div class="review-content">
+        <h3>Andrea M.</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Producto increíble, llegó rápido y superó mis expectativas."</p>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg" alt="Cliente 2">
+      <div class="review-content">
+        <h3>Carlos R.</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Excelente atención y calidad, volveré a comprar sin duda."</p>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg" alt="Cliente 3">
+      <div class="review-content">
+        <h3>Juana P.</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Muy recomendable, los productos son tal como los describen."</p>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg" alt="Cliente 4">
+      <div class="review-content">
+        <h3>Laura G.</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Superó mis expectativas, el diseño y la funcionalidad son perfectos."</p>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg" alt="Cliente 5">
+      <div class="review-content">
+        <h3>Mateo C.</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Calidad insuperable, estoy muy satisfecho con mi compra."</p>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.pexels.com/photos/712521/pexels-photo-712521.jpeg" alt="Cliente 6">
+      <div class="review-content">
+        <h3>Sofía L.</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Entrega rápida y productos de alta calidad, totalmente recomendado."</p>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg" alt="Cliente 7">
+      <div class="review-content">
+        <h3>Daniel F.</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Gran experiencia de compra, sin dudas volveré a comprar aquí."</p>
+      </div>
+    </div>
+    <div class="review-card">
+      <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg" alt="Cliente 8">
+      <div class="review-content">
+        <h3>Valentina S.</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Productos tal cual como los muestran, muy satisfecho con la compra."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Suscripción -->
+<section class="subscribe">
+  <h2>SUSCRIBIRSE A NUESTROS CORREOS ELECTRÓNICOS</h2>
+  <form>
+    <input type="email" placeholder="Correo electrónico" onfocus="this.placeholder=''" onblur="this.placeholder='Correo electrónico'">
+    <button type="submit">Suscribirse</button>
+  </form>
+</section>
+
+<!-- Sección Políticas -->
+<section class="policies">
+  <h2>Políticas de la página</h2>
+  <ul>
+    <li>Política de privacidad</li>
+    <li>Política de reembolso</li>
+    <li>Términos del servicio</li>
+    <li>Política de envío</li>
+  </ul>
+</section>
+
+</body>
+</html>
